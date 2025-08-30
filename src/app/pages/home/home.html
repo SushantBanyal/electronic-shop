@@ -1,0 +1,85 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1 class="title">🛍️ Welcome To <span>Banyal Enterprises</span></h1>
+    <p class="subtitle">Explore our latest electronics & home appliances at unbeatable prices</p>
+  </div>
+
+  <!-- Products Section -->
+  <h2 class="section-heading">✨ Our Featured Products</h2>
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let p of products">
+      <div class="img-box">
+        <img [src]="p.image" [alt]="p.name" class="product-img" />
+      </div>
+      <div class="card-body">
+        <h2>{{ p.name }}</h2>
+        <p class="description">{{ p.description }}</p>
+        <p class="price">₹{{ p.price | number }}</p>
+        <button class="details-btn" (click)="openModal(p)">🔍 View Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div class="about">
+    <h2>🏬 About Banyal Enterprises</h2>
+    <p>
+      At Banyal Enterprises, we bring you the best in electronics and home appliances
+      with trusted quality and affordable pricing.
+    </p>
+  </div>
+
+  <!-- Why Choose Us Section -->
+  <div class="why-choose">
+    <h2>💡 Why Choose Us?</h2>
+    <ul>
+      <li>✔ Wide range of electronics & appliances</li>
+      <li>✔ Affordable prices with premium quality</li>
+      <li>✔ Trusted by 1000+ happy customers</li>
+      <li>✔ Fast delivery & reliable support</li>
+    </ul>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="contact-section">
+    <h2>📞 Get In Touch</h2>
+    <p>Have questions about our products? We’d love to hear from you!</p>
+    <a href="tel:7876140018" class="call-btn">Call Us: 7876140018</a>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="selectedProduct" (click)="closeModal()"></div>
+<div class="modal" *ngIf="selectedProduct">
+  <div class="modal-cont ent modal-grid">
+    <span class="close" (click)="closeModal()">&times;</span>
+
+    <!-- Left: rotating images -->
+    <div class="modal-left">
+      <img [src]="modalImages[currentIndex]" alt="Product image" class="modal-img" />
+      <div class="controls">
+        <button (click)="prevImage()">⟨</button>
+        <button (click)="nextImage()">⟩</button>
+      </div>
+    </div>
+
+    <!-- Right: details -->
+    <div class="modal-right">
+      <h2>{{ selectedProduct.name }}</h2>
+
+      <div class="rating">
+        <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>☆</span>
+        <small>(4.0/5)</small>
+      </div>
+
+      <p class="modal-description">{{ selectedProduct.description }}</p>
+      <p class="modal-price">Price: ₹{{ selectedProduct.price | number }}</p>
+
+      <div class="contact-box">
+        <p>📞 Contact us for more details:</p>
+        <a href="tel:7876140018" class="call-btn">Call: 7876140018</a>
+      </div>
+    </div>
+  </div>
+</div>

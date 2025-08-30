@@ -1,0 +1,61 @@
+<div class="products-container">
+  <!-- Hero Section -->
+  <div class="products-hero">
+    <!-- Floating Particles -->
+    <div class="particles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Hero Text -->
+    <div class="hero-text">
+      <h1>✨ Welcome to Our Store ✨</h1>
+      <p>Find the best deals on electronics, appliances, and more</p>
+      <button class="explore-btn" (click)="navigateTo('electronics')">Explore Now</button>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div class="products-section">
+    <h2 class="title">Our Products</h2>
+    <p class="subtitle">Choose a category to explore</p>
+
+    <!-- Categories Grid -->
+    <div class="categories-grid">
+      <div class="category-card" (click)="navigateTo('lcd')">
+        <img src="assets/lcd.jpeg" alt="LCD" />
+        <h3>📺 LCD</h3>
+        <p>Latest LED/LCD TVs with crystal-clear display.</p>
+        <span class="details-btn">More Details →</span>
+      </div>
+
+      <div class="category-card" (click)="navigateTo('washing-machine')">
+        <img src="assets/washing machine.png" alt="Washing Machine" />
+        <h3>🧺 Washing Machine</h3>
+        <p>Smart washing machines with modern features.</p>
+        <span class="details-btn">More Details →</span>
+      </div>
+
+      <div class="category-card" (click)="navigateTo('refrigerator')">
+        <img src="assets/whirlpool.jpg" alt="Refrigerator" />
+        <h3>❄️ Refrigerator</h3>
+        <p>Energy-efficient refrigerators for your home.</p>
+        <span class="details-btn">More Details →</span>
+      </div>
+
+      <div class="category-card" (click)="navigateTo('electronics')">
+        <img src="assets/electronic.png" alt="Electronics" />
+        <h3>⚡ Electronics</h3>
+        <p>Top-notch gadgets & devices at great prices.</p>
+        <span class="details-btn">More Details →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Child Router Outlet -->
+  <div class="child-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>

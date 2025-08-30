@@ -1,0 +1,195 @@
+/* ================= Main Container ================= */
+.lcd-container {
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f2f5;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ================= LCD Banner ================= */
+.lcd-banner {
+  text-align: center;
+  margin-bottom: 50px;
+  background: linear-gradient(135deg, #0a0a0b, #00d4ff);
+  color: #fff;
+  padding: 60px 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+  animation: bannerGlow 6s ease-in-out infinite alternate;
+}
+
+.lcd-banner h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.lcd-banner p {
+  font-size: 1.3rem;
+  opacity: 0.9;
+}
+
+/* Glow animation */
+@keyframes bannerGlow {
+  0% { background: linear-gradient(135deg, #0a0a0b, #00d4ff); }
+  100% { background: linear-gradient(135deg, #101112, #0096ff); }
+}
+
+/* Floating circles */
+.lcd-banner::before,
+.lcd-banner::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: floatCircle 8s ease-in-out infinite alternate;
+}
+
+.lcd-banner::before {
+  top: -60px;
+  left: -60px;
+}
+.lcd-banner::after {
+  bottom: -60px;
+  right: -60px;
+}
+
+@keyframes floatCircle {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(40px) rotate(360deg); }
+}
+
+/* ================= LCD Products Grid ================= */
+.lcd-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* ================= LCD Product Card ================= */
+.lcd-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: all 0.35s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: slideUp 0.8s ease forwards;
+}
+
+.lcd-card:nth-child(odd) { animation-delay: 0.3s; }
+.lcd-card:nth-child(even) { animation-delay: 0.6s; }
+
+.lcd-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.15);
+}
+
+/* Image styling */
+.lcd-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  transition: transform 0.4s ease;
+}
+
+.lcd-card:hover img {
+  transform: scale(1.07);
+}
+
+/* Product info */
+.lcd-card h2 {
+  font-size: 1.4rem;
+  color: #007bff;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+.lcd-card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.price {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #e53935;
+  margin-bottom: 12px;
+}
+
+/* Buy Button */
+.buy-btn {
+  background: linear-gradient(90deg, #007bff, #00d4ff);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.buy-btn:hover {
+  background: linear-gradient(90deg, #00d4ff, #007bff);
+  transform: scale(1.07);
+  box-shadow: 0 6px 22px rgba(0,123,255,0.35);
+}
+
+.buy-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.3);
+  transition: left 0.4s ease;
+}
+
+.buy-btn:hover::after {
+  left: 100%;
+}
+
+/* ================= Animations ================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 992px) {
+  .lcd-banner h1 { font-size: 2.2rem; }
+  .lcd-banner p { font-size: 1.1rem; }
+  .lcd-card img { height: 180px; }
+}
+
+@media (max-width: 576px) {
+  .lcd-banner h1 { font-size: 1.8rem; }
+  .lcd-banner p { font-size: 1rem; }
+  .lcd-card img { height: 150px; }
+  .lcd-card h2 { font-size: 1.2rem; }
+  .lcd-card p { font-size: 0.9rem; }
+  .buy-btn { padding: 8px 16px; font-size: 0.9rem; }
+}

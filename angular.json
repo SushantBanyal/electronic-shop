@@ -16,10 +16,8 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+              "src/assets",
+              "src/favicon.ico"
             ],
             "styles": [
               "src/styles.css"
@@ -30,6 +28,7 @@
               "entry": "src/server.ts"
             }
           },
+
           "configurations": {
             "production": {
               "budgets": [
@@ -86,5 +85,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "dfc8d89b-fd27-46ae-bc87-2a0010983161"
   }
 }

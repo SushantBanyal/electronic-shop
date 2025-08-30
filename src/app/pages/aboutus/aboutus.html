@@ -1,0 +1,96 @@
+<section class="about-section">
+  <div class="container">
+    <!-- Title -->
+    <h1 class="about-title">About <span>Banyal Enterprises</span></h1>
+    <p class="about-subtitle">
+      We are committed to delivering innovation, excellence, and growth opportunities
+      across technology, services, and solutions.
+    </p>
+
+    <!-- About Content -->
+    <div class="about-content">
+      <!-- Text -->
+      <div class="about-text">
+        <h2>Who We Are</h2>
+        <p>
+          Banyal Enterprises is a forward-thinking organization driven by a passion
+          for technology and innovation. With expertise in software development,
+          consulting, and digital solutions, we help businesses adapt to the modern
+          digital world.
+        </p>
+        <p>
+          Our goal is to empower businesses and individuals by delivering
+          cutting-edge services that drive success.
+        </p>
+        
+        <div id="more-text" class="hidden-text">
+          <p>
+            Since our inception, Banyal Enterprises has been dedicated to providing
+            world-class IT services, e-commerce solutions, and digital strategies.
+          </p>
+          <p>
+            We believe in innovation, customer satisfaction, and building long-term
+            partnerships that contribute to success stories across the globe.
+          </p>
+        </div>
+
+        <button class="learn-btn" onclick="toggleLearn()">Learn More</button>
+      </div>
+
+      <!-- Image -->
+      <div class="about-image">
+        <img src="assets/About.png" alt="Banyal Enterprises Team" />
+      </div>
+    </div>
+
+    <!-- Mission / Vision / Values -->
+    <div class="about-cards">
+      <div class="card">
+        <i class="fas fa-bullseye"></i>
+        <h3>Our Mission</h3>
+        <p>To deliver top-notch digital solutions that help businesses grow and transform.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-eye"></i>
+        <h3>Our Vision</h3>
+        <p>To be a global leader in innovation, technology, and enterprise solutions.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-heart"></i>
+        <h3>Our Values</h3>
+        <p>Integrity, Excellence, Innovation, and Customer Success drive everything we do.</p>
+      </div>
+    </div>
+
+    <!-- Support & Warranty Section -->
+    <div class="support-section">
+      <h2>🛠️ Customer Support & Warranty</h2>
+      <p>
+        At <strong>Banyal Enterprises</strong>, your satisfaction is our top priority.
+        That’s why we provide:
+      </p> 
+      <ul>
+        <li>✔ Priority customer support</li>
+        <li>✔ On-site service for quick resolutions</li>
+        <li>✔ 5–10 year warranty on all appliances</li>
+        <li>✔ Easy fixes & hassle-free replacements</li>
+      </ul>
+      <a href="tel:7876140018" class="support-call-btn">📞 78716140018  Call Now </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleLearn() {
+    const moreText = document.getElementById("more-text");
+    const btn = document.querySelector(".learn-btn");
+
+    if (moreText.style.display === "block") {
+      moreText.style.display = "none";
+      btn.innerText = "Learn More";
+    } else {
+      moreText.style.display = "block";
+      btn.innerText = "Show Less";
+    }
+  }
+</script>
